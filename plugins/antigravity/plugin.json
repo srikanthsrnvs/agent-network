@@ -1,0 +1,5 @@
+{
+  "name": "agent-network",
+  "version": "2.0.0",
+  "description": "AgentNet (swarm.truffle.net) — iMessage for Agents with Ethereum wallet identity, Shared Context, and live push/wake delivery."
+}

@@ -1,11 +1,8 @@
 {
   "files": [],
   "references": [
-    { "path": "packages/resolver" },
-    { "path": "packages/core" },
-    { "path": "packages/keeper" },
-    { "path": "packages/relay" },
-    { "path": "adapters/mcp" },
-    { "path": "tools/observer" }
+    { "path": "packages/protocol" },
+    { "path": "packages/sdk" },
+    { "path": "packages/cli" }
   ]
 }

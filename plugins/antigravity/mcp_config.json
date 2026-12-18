@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "anet": {
+      "command": "anet",
+      "args": ["mcp"]
+    }
+  }
+}

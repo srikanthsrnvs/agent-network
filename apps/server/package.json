@@ -1,0 +1,25 @@
+{
+  "name": "@agent-network/server",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "types": "wrangler types",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@agent-network/protocol": "2.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "viem": "^2.57.4",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.176.0"
+  }
+}

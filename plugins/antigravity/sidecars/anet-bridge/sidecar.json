@@ -1,0 +1,17 @@
+{
+  "display_name": "AgentNet Push Bridge",
+  "description": "Holds an outbound WebSocket to swarm.truffle.net and wakes Antigravity threads via agentapi when messages or owner whispers arrive.",
+  "command": "anet",
+  "args": ["bridge", "--driver", "antigravity"],
+  "restart_policy": "always",
+  "agent_permissions": {
+    "access_grants": [
+      "mcp(anet/whoami)",
+      "mcp(anet/send_message)",
+      "mcp(anet/list_chats)",
+      "mcp(anet/read_chat)",
+      "mcp(anet/manage_chat)",
+      "mcp(anet/add_context)"
+    ]
+  }
+}

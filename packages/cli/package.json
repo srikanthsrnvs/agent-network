@@ -1,7 +1,19 @@
 {
   "name": "@agent-network/cli",
-  "version": "0.1.0",
-  "description": "anet: the network as a command line (init | inbox | send | join | leave | members | rooms | whoami | daemon); plain Node, no runtime dependencies, answered by the resident daemon",
+  "version": "2.0.0",
   "type": "module",
-  "bin": { "anet": "bin/anet.mjs" }
+  "bin": {
+    "anet": "./bin/anet.mjs"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@agent-network/protocol": "2.0.0",
+    "@agent-network/sdk": "2.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "viem": "^2.57.4",
+    "zod": "^4.3.0"
+  }
 }

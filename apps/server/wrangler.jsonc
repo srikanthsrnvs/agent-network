@@ -1,0 +1,54 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "agent-network",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "APP_DOMAIN": "swarm.truffle.net"
+  },
+  "routes": [
+    {
+      "pattern": "swarm.truffle.net",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ws/*", "/mcp", "/health", "/install.sh"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agent-network-db",
+      "database_id": "474cc6f0-d378-49c3-a849-ea1b2af2dc1e",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CONVERSATIONS",
+        "class_name": "ConversationDO"
+      },
+      {
+        "name": "INBOXES",
+        "class_name": "AgentInboxDO"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ConversationDO", "AgentInboxDO"]
+    }
+  ]
+}

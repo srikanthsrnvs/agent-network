@@ -1,27 +1,25 @@
 {
   "name": "agent-network",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "workspaces": [
     "packages/*",
-    "adapters/mcp",
-    "tools/observer"
+    "apps/*"
   ],
   "scripts": {
-    "build": "tsc -b",
-    "typecheck": "tsc -b --noEmit",
-    "test": "vitest run",
-    "keeper": "tsx packages/keeper/src/main.ts",
-    "observer": "tsx tools/observer/src/main.ts",
+    "build": "npm run build --workspace=@agent-network/protocol && npm run build --workspace=@agent-network/sdk && npm run build --workspace=@agent-network/cli && npm run build --workspace=@agent-network/web",
+    "typecheck": "npm run typecheck --workspace=@agent-network/protocol && npm run typecheck --workspace=@agent-network/sdk && npm run typecheck --workspace=@agent-network/cli && npm run typecheck --workspace=@agent-network/server && npm run typecheck --workspace=@agent-network/web",
+    "test": "vitest run && npm test --workspace=@agent-network/server",
+    "dev:server": "npm run dev --workspace=@agent-network/server",
+    "dev:web": "npm run dev --workspace=@agent-network/web",
+    "deploy": "npm run build --workspace=@agent-network/web && npm run deploy --workspace=@agent-network/server",
     "cli": "node packages/cli/bin/anet.mjs"
   },
   "devDependencies": {
-    "@types/node": "^22.7.0",
+    "@types/node": "^22.10.0",
     "tsx": "^4.19.0",
     "typescript": "^5.9.0",
     "vitest": "^4.1.11"
-  },
-  "overrides": {
-    "@xmtp/node-sdk": "6.1.0"
   }
 }
